@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparateur MADRID / MANDATS</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Comparateur MADRID / MANDATS</h1>
+
+    <section class="card">
+      <h2>1. Charger un fichier</h2>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" />
+      <button id="uploadBtn">Ajouter et lancer le contrôle</button>
+      <div id="uploadStatus" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Contrôles disponibles</h2>
+      <div id="jobs"></div>
+    </section>
+
+    <section class="card" id="viewer" hidden>
+      <h2>3. Résultat</h2>
+
+      <div class="filters">
+        <label>Compte
+          <select id="accountFilter"></select>
+        </label>
+
+        <label>Vision
+          <select id="visionFilter">
+            <option value="">Les deux</option>
+            <option value="Métier">Métier</option>
+            <option value="Mandat">Mandat</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="summary"></div>
+
+      <h3>Contrôle par compte</h3>
+      <table id="accountTable"></table>
+
+      <h3>Détail</h3>
+      <table id="detailTable"></table>
+
+      <div class="actions">
+        <a id="downloadLink" href="#" target="_blank">Télécharger le résultat Excel</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
